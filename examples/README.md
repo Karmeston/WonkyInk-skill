@@ -33,6 +33,10 @@ Demonstrates:
 - organic, hand-guessed contour behavior
 - complex environment coverage without turning local objects into finished drawings
 
+## Executed comparison
+
+[Rainy courtyard: source, Gear 1/3/5, and focused repair](evaluations/rainy-courtyard/README.md). The source is synthetic, and the outputs are actual image edits, not hand-designed mockups.
+
 ## Recommended comparison structure
 
 For future source-image comparisons, keep the original and several gear outputs:

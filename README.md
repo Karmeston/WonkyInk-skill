@@ -24,33 +24,38 @@ WonkyInk is not a generic sketch filter. It aims for visibly irregular hand-draw
 
 ## Usage
 
-Load `SKILL.md`, provide a source image, and request a gear:
+WonkyInk is a model instruction skill, not a local pixel filter. It needs an image editor that can accept an existing image as a reference and return an edited image.
+
+For Codex installations that discover skills from `$CODEX_HOME/skills` (usually `~/.codex/skills`):
+
+```bash
+git clone https://github.com/Karmeston/WonkyInk-skill.git "${CODEX_HOME:-$HOME/.codex}/skills/wonkyink"
+```
+
+On Windows PowerShell:
+
+```powershell
+$codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
+git clone https://github.com/Karmeston/WonkyInk-skill.git (Join-Path $codexHome "skills/wonkyink")
+```
+
+Start a new session if your skill list has not refreshed. Attach a source photo and invoke `$wonkyink` or ask for WonkyInk by name. For another skill-capable agent, load [`SKILL.md`](SKILL.md) before making the edit. In an environment without an image-editing capability the skill cannot render an image.
 
 ```text
+WonkyInk
 WonkyInk Gear 1
-```
-
-```text
-WonkyInk Gear 3
-```
-
-```text
 WonkyInk Gear 5
 ```
 
+Gear 3 is the default. 1–5 are the only explicit gear values. For a revision, “画得更笨一点” lowers the previous gear; “保留更多环境细节，但不要变精细” raises it. The skill keeps the original image as the content reference for revisions.
+
 ## Reference Gallery
 
-See example structure and future before/after comparisons:
+The two [official style references](examples/) illustrate the dense, raw pen-mark language, particularly useful at higher gears. They are style anchors, not source scenes to copy. Read [prompt examples](prompts/examples.md) for source-specific instructions and targeted revisions.
 
-- [`examples/`](examples/)
+## Validation
 
-## Prompt Examples
-
-Short usage examples are available here:
-
-- [`prompts/examples.md`](prompts/examples.md)
-
-The gear already bundles background retention, scene richness, clumsiness, local completion limits, and text restraint.
+The skill frontmatter and structure can be validated with the Codex skill-creator validator. Image quality must be checked visually against a source: scene and expression preservation, gear separation, awkward pen marks, environment retention, and no added text. See [evaluation protocol](examples/evaluation.md) and the [executed rainy-courtyard smoke test](examples/evaluations/rainy-courtyard/README.md).
 
 ## Core rules
 
@@ -67,7 +72,7 @@ Added descriptive text is off by default. Existing signs and labels may be reduc
 
 ## Version
 
-**v1.0.0** — first public release.
+**v1.1.0** — explicit edit workflow, gear selection and visual quality checks.
 
 ## License
 

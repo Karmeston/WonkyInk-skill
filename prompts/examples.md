@@ -1,73 +1,22 @@
 # WonkyInk Prompt Examples
 
-WonkyInk is designed to work with short gear commands. The gear already contains the style decisions.
+Attach a photo in an image-capable environment and invoke the skill.
 
-## Basic usage
+- `WonkyInk` (defaults to Gear 3)
+- `WonkyInk Gear 1` (much simpler, retain dominant scene anchors)
+- `WonkyInk Gear 5` (dense observed details, still crude)
+- `画得更笨一点` (one gear down from the previous result)
+- `保留更多环境细节，但不要变精细` (one gear up)
+- `WonkyInk Gear 2，保留人物的生气表情` (specific expression constraint)
 
-```text
-WonkyInk Gear 1
-```
+## Example edit prompt, not a substitute for the image
 
-```text
-WonkyInk Gear 3
-```
+For a courtyard photograph with a bicycle, a foreground person under an umbrella, and a campus building:
 
-```text
-WonkyInk Gear 5
-```
+> Edit the attached source photo into WonkyInk Gear 3, with pure black gel pen on plain white paper. Keep the original vertical framing, viewpoint, bicycle at the left, umbrella holder at the right and their skeptical eyebrow/mouth, path, distant people, hedge and campus building. Retain a readable foreground, midground and background, including simplified window and leaf clusters. Rough, uneven, hand-guessed contours; crooked details, some disconnected and restarted marks, a few scratchy pavement lines, few marks per object. Not a polished ink sketch, traced edge filter or realistic shading. No added writing, border, colors or invented objects.
 
-## Scene examples
+A high-gear edit adds details that are actually present in the photograph, not objects from a gallery image. A low-gear edit reduces detail and local finish without dropping the building/tree/path entirely.
 
-### Portrait
+## Targeted revision
 
-```text
-WonkyInk Gear 2
-```
-
-Goal:
-- preserve facial attitude
-- keep expression anchors
-- simplify facial structure, not emotion
-
-### Street scene
-
-```text
-WonkyInk Gear 4
-```
-
-Goal:
-- preserve environmental richness
-- keep repeated objects
-- avoid turning the scene into a clean sketch
-
-### Dense interior
-
-```text
-WonkyInk Gear 5
-```
-
-Goal:
-- keep many background cues
-- preserve clutter rhythm
-- keep every local object crude
-
-### Minimal doodle
-
-```text
-WonkyInk Gear 1
-```
-
-Goal:
-- maximum clumsiness
-- minimum local completion
-- background still exists
-
-## Natural language mapping
-
-Examples:
-
-"画得更笨一点" → lower gear
-
-"保留更多环境细节，但不要变精细" → higher gear
-
-"像灵魂画手随手画的" → WonkyInk style
+> Keep the scene layout and the person's skeptical expression from the source. The current result looks too clean and has dropped the background. Break up the contours and restore the observed building, path and tree using crude, incomplete shapes. No extra objects or writing.
