@@ -24,22 +24,29 @@ WonkyInk is not a generic sketch filter. It aims for visibly irregular hand-draw
 
 WonkyInk is a model instruction skill, not a local pixel filter. It needs an image editor that can accept an existing image as a reference and return an edited image.
 
-For Codex installations that discover skills from `$CODEX_HOME/skills` (usually `~/.codex/skills`):
+Use the [current Codex local skill discovery locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills). For a user-wide installation on macOS/Linux:
 
 ```bash
-git clone --branch codex/wonkyink-v1.2 https://github.com/Karmeston/WonkyInk-skill.git "${CODEX_HOME:-$HOME/.codex}/skills/wonkyink"
+git clone --branch codex/wonkyink-v1.2 https://github.com/Karmeston/WonkyInk-skill.git "$HOME/.agents/skills/wonkyink"
 ```
-
-These commands install the three-gear preview branch, not the older default branch. After the new version is merged, the branch flag can be omitted.
 
 On Windows PowerShell:
 
 ```powershell
-$codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
-git clone --branch codex/wonkyink-v1.2 https://github.com/Karmeston/WonkyInk-skill.git (Join-Path $codexHome "skills/wonkyink")
+git clone --branch codex/wonkyink-v1.2 https://github.com/Karmeston/WonkyInk-skill.git (Join-Path $HOME ".agents/skills/wonkyink")
 ```
 
-Start a new session if your skill list has not refreshed. Attach a source photo and invoke `$wonkyink` or ask for WonkyInk by name. For another skill-capable agent, load [`SKILL.md`](SKILL.md) before making the edit. In an environment without an image-editing capability the skill cannot render an image.
+Alternatively, from a Git repository root, install only for that project:
+
+```bash
+git clone --branch codex/wonkyink-v1.2 https://github.com/Karmeston/WonkyInk-skill.git .agents/skills/wonkyink
+```
+
+The commands install the preview branch; after it is merged the branch flag can be omitted. If a prior installation uses `$CODEX_HOME/skills` and your client discovers it, update that copy instead of installing a second copy with the same name. If the skill list does not refresh, start a new session.
+
+Attach a source photo and explicitly invoke `$wonkyink` in Codex CLI or IDE, or select WonkyInk from the desktop skill picker. For another skill-capable agent, load [`SKILL.md`](SKILL.md) before editing. An environment without an image editor cannot render the image. Branded explicit invocation is recommended: [newer Codex CLI versions](https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli) may not expose descriptions to the model initially, so an unbranded request such as “灵魂画手” alone may not select this skill.
+
+**Discovery smoke test (Linux, Codex CLI 0.172.0-alpha.2):** the app-server's `skills/list` returned `wonkyink` with `enabled: true` at both the isolated repository and isolated user discovery paths. This verifies discovery in that version, not automatic prompt routing, image editing through Codex, or installation on your machine.
 
 ```text
 WonkyInk
