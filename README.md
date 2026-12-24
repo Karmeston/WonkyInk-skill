@@ -13,10 +13,8 @@ WonkyInk is not a generic sketch filter. It aims for visibly irregular hand-draw
 | Gear | Character |
 |---|---|
 | **Gear 1** | 极简笨拙挡 — very crude and simplified, while still keeping environment anchors |
-| **Gear 2** | 轻松笨画挡 — loose and clumsy with a readable scene |
-| **Gear 3** | 标准灵魂挡 — balanced default |
-| **Gear 4** | 丰富笨画挡 — richer scene coverage with the same low-skill language |
-| **Gear 5** | 爆满笨画挡 — maximum scene information, minimum local polish |
+| **Gear 2** | 标准灵魂挡 — balanced default |
+| **Gear 3** | 丰富笨画挡 — maximum scene information, minimum local polish |
 
 > **Lower gear compresses the background. It does not delete the background.**
 
@@ -29,14 +27,16 @@ WonkyInk is a model instruction skill, not a local pixel filter. It needs an ima
 For Codex installations that discover skills from `$CODEX_HOME/skills` (usually `~/.codex/skills`):
 
 ```bash
-git clone https://github.com/Karmeston/WonkyInk-skill.git "${CODEX_HOME:-$HOME/.codex}/skills/wonkyink"
+git clone --branch codex/wonkyink-v1.2 https://github.com/Karmeston/WonkyInk-skill.git "${CODEX_HOME:-$HOME/.codex}/skills/wonkyink"
 ```
+
+These commands install the three-gear preview branch, not the older default branch. After the new version is merged, the branch flag can be omitted.
 
 On Windows PowerShell:
 
 ```powershell
 $codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
-git clone https://github.com/Karmeston/WonkyInk-skill.git (Join-Path $codexHome "skills/wonkyink")
+git clone --branch codex/wonkyink-v1.2 https://github.com/Karmeston/WonkyInk-skill.git (Join-Path $codexHome "skills/wonkyink")
 ```
 
 Start a new session if your skill list has not refreshed. Attach a source photo and invoke `$wonkyink` or ask for WonkyInk by name. For another skill-capable agent, load [`SKILL.md`](SKILL.md) before making the edit. In an environment without an image-editing capability the skill cannot render an image.
@@ -44,10 +44,11 @@ Start a new session if your skill list has not refreshed. Attach a source photo 
 ```text
 WonkyInk
 WonkyInk Gear 1
-WonkyInk Gear 5
+WonkyInk Gear 2
+WonkyInk Gear 3
 ```
 
-Gear 3 is the default. 1–5 are the only explicit gear values. For a revision, “画得更笨一点” lowers the previous gear; “保留更多环境细节，但不要变精细” raises it. The skill keeps the original image as the content reference for revisions.
+Gear 2 is the default. Only Gear 1–3 are supported. The former Gear 1/3/5 become the new Gear 1/2/3; former intermediate tiers are removed. This changes the meaning of Gear 3 from v1.1.0. For a revision, “画得更笨一点” lowers the previous gear; “保留更多环境细节，但不要变精细” raises it. The skill keeps the original image as the content reference for revisions.
 
 ## Reference Gallery
 
@@ -72,7 +73,7 @@ Added descriptive text is off by default. Existing signs and labels may be reduc
 
 ## Version
 
-**v1.1.0** — explicit edit workflow, gear selection and visual quality checks.
+**v1.2.0** — three distinct gears, default Gear 2; retains the v1.1.0 edit workflow.
 
 ## License
 

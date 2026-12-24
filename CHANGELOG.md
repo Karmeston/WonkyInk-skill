@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0
+
+- Simplify five gears to three: new 1/2/3 retain former 1/3/5. Gear 2 is the default.
+- Update instructions, examples, evaluation labels and screenshot filenames together.
+- The existing source/edit images are unchanged; comparison is historical v1.1.0 evidence, not a fresh generation.
+
 ## v1.1.0
 
 - Define explicit source-image selection, default Gear 3 and 1–5 gear validation.

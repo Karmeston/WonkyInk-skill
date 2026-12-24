@@ -35,7 +35,7 @@ Demonstrates:
 
 ## Executed comparison
 
-[Rainy courtyard: source, Gear 1/3/5, and focused repair](evaluations/rainy-courtyard/README.md). The source is synthetic, and the outputs are actual image edits, not hand-designed mockups.
+[Rainy courtyard: source, Gear 1/2/3, and focused repair](evaluations/rainy-courtyard/README.md). The source is synthetic, and the outputs are actual v1.1.0 image edits relabeled to the three-gear scheme, not newly generated v1.2.0 results.
 
 ## Recommended comparison structure
 
@@ -46,8 +46,8 @@ examples/
 └── street-campus/
     ├── source.jpg
     ├── gear-1.jpg
+    ├── gear-2.jpg
     ├── gear-3.jpg
-    ├── gear-5.jpg
     └── README.md
 ```
 
@@ -56,8 +56,8 @@ examples/
 When comparing gears, look for:
 
 - Gear 1: simpler, dumber, but still keeps the environment
-- Gear 3: balanced scene coverage
-- Gear 5: many more observed details while keeping crude local drawing
+- Gear 2: balanced scene coverage
+- Gear 3: many more observed details while keeping crude local drawing
 
 The key rule:
 
